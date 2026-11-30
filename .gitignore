@@ -37,3 +37,15 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Additional IntelliJ files ###
+.idea/
+
+### Java compiled files ###
+*.class
+
+### SubStation generated receipts ###
+receipts/*.txt
+
+### Windows ###
+Thumbs.db
