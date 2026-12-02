@@ -10,7 +10,7 @@ public class Main {
 //        Updated with new SubStationTheme + color feature
         System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET); // calling to reset colors
 
-//        System.out.println("No color");
+//        Test - System.out.println("No color");
 
 
 //       displaying slogan colorway

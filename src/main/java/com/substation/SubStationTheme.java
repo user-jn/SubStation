@@ -10,4 +10,19 @@ public class SubStationTheme {
 
     // restore the console's default color
     public static final String RESET = "\u001B[0m";
+
+    // Enter train artwork - with printTrain() method
+    public static void printTrain() {
+
+        System.out.println(GREEN + """
+          ___________________________________
+         /  _______________________________  \\
+        |  |____|____|____|____|____|____|  |
+        |           SUB EXPRESS             |
+        |___________________________________|
+            O   O                   O   O
+        =====================================
+        """ + RESET);
+
+    }
 }
