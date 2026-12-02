@@ -14,16 +14,26 @@ public class SubStationTheme {
     // Enter train artwork - with printTrain() method
     public static void printTrain() {
 
-            System.out.println("""
-       ___________________________________
-      /  _______________________________  \\
-     |  |____|____|____|____|____|____|  |
-     |           SUB EXPRESS             |
-     |___________________________________|
-         O   O                   O   O
-     =====================================
-     """);
-        }
+        System.out.println("""
+                  ___________________________________
+                 /  _______________________________  \\
+                |  |____|____|____|____|____|____|  |
+                |           SUB EXPRESS             |
+                |___________________________________|
+                    O   O                   O   O
+                =====================================
+                """);
+    }
+
+//    making reusable welcome banner method
+    public static void printWelcomeBanner() {
+
+//        display company name
+        System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET);
+
+//       display company slogan
+        System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
 
     }
 
+ }
