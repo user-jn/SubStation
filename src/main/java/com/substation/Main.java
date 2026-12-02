@@ -16,7 +16,9 @@ public class Main {
 //       displaying slogan colorway
         System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
 
-
+//        welcome banner
+        System.out.println();
+        SubStationTheme.printTrain();
     }
 }
 
