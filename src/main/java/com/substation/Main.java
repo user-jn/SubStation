@@ -8,14 +8,15 @@ public class Main {
 //        System.out.println("Next Stop: Freshness!");
 
 //        Updated with new SubStationTheme + color feature
-        System.out.println(
-                SubStationTheme.YELLOW + "SUB" +
-                SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET);// reset colors
+        System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET); // calling to reset colors
 
-        System.out.println("No color");
+//        System.out.println("No color");
+
+
+//       displaying slogan colorway
+        System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
+
 
     }
-
-    }
-
+}
 
