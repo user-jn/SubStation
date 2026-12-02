@@ -20,7 +20,8 @@ public class Main {
         System.out.println();
         SubStationTheme.printWelcomeBanner();
 
-        SubStationTheme.printTrain();
+
+
     }
 }
 

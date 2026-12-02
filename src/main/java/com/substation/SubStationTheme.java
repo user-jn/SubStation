@@ -34,6 +34,11 @@ public class SubStationTheme {
 //       display company slogan
         System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
 
+//        design change spacing
+        System.out.println();
+
+//        call the existing train artwork method in/ so we use it for the welcome banner and made a reusable method to call
+        printTrain();
     }
 
  }
