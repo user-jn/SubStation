@@ -79,8 +79,14 @@ public class SubStationTheme {
 //        prompt user selection
         System.out.println();
         System.out.println("Select an option: ");
-
-
     }
+//        goodbye method
+    public static void printGoodbye() {
 
+//        resuing station heading method
+        printHeading("END OF THE LINE");
+
+        System.out.println("Thank you for riding the sub Express!");
+        System.out.println("See you at the next Stop!");
+    }
  }
