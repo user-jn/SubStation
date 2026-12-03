@@ -41,4 +41,11 @@ public class SubStationTheme {
         printTrain();
     }
 
+//        new reusable method for consistent styling across screens
+    public static void printHeading(String heading) {
+        System.out.println(YELLOW + "========== " + heading + " ==========" + RESET);
+
+    }
+
+
  }

@@ -20,6 +20,8 @@ public class Main {
         System.out.println();
         SubStationTheme.printWelcomeBanner();
 
+//        new test for printing the heading
+        SubStationTheme.printHeading("CENTRAL STATION");
 
 
     }
