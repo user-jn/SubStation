@@ -76,6 +76,11 @@ public class SubStationTheme {
         System.out.println("4) Checkout");
         System.out.println("0) Cancel Order");
 
+//        prompt user selection
+        System.out.println();
+        System.out.println("Select an option: ");
+
+
     }
 
  }
