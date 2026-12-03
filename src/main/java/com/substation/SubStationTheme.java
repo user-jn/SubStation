@@ -1,0 +1,44 @@
+package com.substation;
+
+public class SubStationTheme {
+    /* creating a dedicated class responsible for the application's appearance
+     keeps styling separate from the business logic */
+
+    // console colors
+    public static final String GREEN = "\u001B[32m";
+    public static final String YELLOW = "\u001B[33m";
+
+    // restore the console's default color
+    public static final String RESET = "\u001B[0m";
+
+    // Enter train artwork - with printTrain() method
+    public static void printTrain() {
+
+        System.out.println("""
+                  ___________________________________
+                 /  _______________________________  \\
+                |  |____|____|____|____|____|____|  |
+                |           SUB EXPRESS             |
+                |___________________________________|
+                    O   O                   O   O
+                =====================================
+                """);
+    }
+
+//    making reusable welcome banner method
+    public static void printWelcomeBanner() {
+
+//        display company name
+        System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET);
+
+//       display company slogan
+        System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
+
+//        design change spacing
+        System.out.println();
+
+//        call the existing train artwork method in/ so we use it for the welcome banner and made a reusable method to call
+        printTrain();
+    }
+
+ }
