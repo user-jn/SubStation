@@ -32,8 +32,42 @@ public enum SandwichSize {
         this.extraMeatPrice = extraMeatPrice;
         this.cheesePrice = cheesePrice;
         this.extraCheesePrice = extraCheesePrice;
+    }
+
+//       getters allow other classes to retrieve the prices without directly accessing or modifying the fields.
+
+//        return sandwich length
+        public int getInches() {
+            return inches;
+        }
+
+//        return base sandwich price
+        public double getBasePrice() {
+            return basePrice;
+        }
+
+//        return premium meat price
+        public double getMeatPrice() {
+            return meatPrice;
+        }
+
+//        return additional meat price
+        public double getExtraMeatPrice() {
+            return extraMeatPrice;
+        }
+
+//        return premium cheese price
+        public double getCheesePrice() {
+            return cheesePrice;
+        }
+
+//        return additional cheese price
+        public double getExtraCheesePrice() {
+            return extraCheesePrice;
+        }
+
 
 
     }
 
-}
+
