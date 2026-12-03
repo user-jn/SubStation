@@ -21,9 +21,10 @@ public class Main {
         SubStationTheme.printWelcomeBanner();
 
 //        new test for printing the heading
-        SubStationTheme.printHeading("CENTRAL STATION");
+        // test - SubStationTheme.printHeading("CENTRAL STATION");
 
-
+//        new home menu test
+        SubStationTheme.printHomeMenu();
     }
 }
 

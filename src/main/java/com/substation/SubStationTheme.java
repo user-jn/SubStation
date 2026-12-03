@@ -47,5 +47,21 @@ public class SubStationTheme {
 
     }
 
+//    building home menu - method can be called
+    public static void printHomeMenu() {
+
+//        can reuse existing heading method
+        printHeading("CENTRAL STATION");
+
+//         display menu options
+        System.out.println("1) New Order");
+        System.out.println("0) Exit");
+
+//        prompt the user for selection
+        System.out.println();
+        System.out.print("Select an option: ");
+
+    }
+
 
  }
