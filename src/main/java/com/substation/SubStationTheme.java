@@ -7,6 +7,8 @@ public class SubStationTheme {
     // console colors
     public static final String GREEN = "\u001B[32m";
     public static final String YELLOW = "\u001B[33m";
+    public static final String RED = "\u001B[31m";
+
 
     // restore the console's default color
     public static final String RESET = "\u001B[0m";
@@ -97,4 +99,8 @@ public class SubStationTheme {
         System.out.println(message + ": ");
     }
 
- }
+    // Reusable method for displaying error messages
+    public static void printError(String message) {
+        System.out.println(RED + "ERROR: " + message + RESET);
+    }
+}
