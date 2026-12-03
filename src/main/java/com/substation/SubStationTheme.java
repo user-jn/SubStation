@@ -62,6 +62,11 @@ public class SubStationTheme {
         System.out.print("Select an option: ");
 
     }
+//         now creating printOrderMenu method for platform 1
+    public static void printOrderMenu() {
+//        reusing station heading method
+        printHeading("Platform 01");
 
+    }
 
  }
