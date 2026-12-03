@@ -89,4 +89,12 @@ public class SubStationTheme {
         System.out.println("Thank you for riding the sub Express!");
         System.out.println("See you at the next Stop!");
     }
+
+//        creating reusable ask user prompt method
+    public static void printPrompt(String message) {
+
+        System.out.println();
+        System.out.println(message + ": ");
+    }
+
  }
