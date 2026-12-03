@@ -7,6 +7,8 @@ public class SubStationTheme {
     // console colors
     public static final String GREEN = "\u001B[32m";
     public static final String YELLOW = "\u001B[33m";
+    public static final String RED = "\u001B[31m";
+
 
     // restore the console's default color
     public static final String RESET = "\u001B[0m";
@@ -41,4 +43,64 @@ public class SubStationTheme {
         printTrain();
     }
 
- }
+//        new reusable method for consistent styling across screens
+    public static void printHeading(String heading) {
+        System.out.println(YELLOW + "========== " + heading + " ==========" + RESET);
+
+    }
+
+//    building home menu - method can be called
+    public static void printHomeMenu() {
+
+//        can reuse existing heading method
+        printHeading("CENTRAL STATION");
+
+//         display menu options
+        System.out.println("1) New Order");
+        System.out.println("0) Exit");
+
+//        prompt the user for selection
+        System.out.println();
+        System.out.print("Select an option: ");
+
+    }
+//         now creating printOrderMenu method for platform 1
+    public static void printOrderMenu() {
+//        reusing station heading method
+        printHeading("Platform 01");
+
+        System.out.println();
+
+//        display available order options
+        System.out.println("1) Add Sandwich");
+        System.out.println("2) Add Drink");
+        System.out.println("3) Add Chips");
+        System.out.println("4) Checkout");
+        System.out.println("0) Cancel Order");
+
+//        prompt user selection
+        System.out.println();
+        System.out.println("Select an option: ");
+    }
+//        goodbye method
+    public static void printGoodbye() {
+
+//        resuing station heading method
+        printHeading("END OF THE LINE");
+
+        System.out.println("Thank you for riding the sub Express!");
+        System.out.println("See you at the next Stop!");
+    }
+
+//        creating reusable ask user prompt method
+    public static void printPrompt(String message) {
+
+        System.out.println();
+        System.out.println(message + ": ");
+    }
+
+    // Reusable method for displaying error messages
+    public static void printError(String message) {
+        System.out.println(RED + "ERROR: " + message + RESET);
+    }
+}
