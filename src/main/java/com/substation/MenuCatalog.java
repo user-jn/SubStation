@@ -22,6 +22,32 @@ public class MenuCatalog {
         "Cheddar",
         "Swiss"
 );
+//    available regular toppings
+    private static final List<String> REGULAR_TOPPINGS = Arrays.asList(
+        "Lettuce",
+        "Peppers",
+        "Onions",
+        "Tomatoes",
+        "Jalapenos",
+        "Cucumbers",
+        "Pickles",
+        "Guacamole",
+        "Mushrooms"
+);
+//        available sauces
+    private static final List<String> SAUCES = Arrays.asList(
+        "Mayo",
+        "Mustard",
+        "Ketchup",
+        "Italian",
+        "Thousand Island",
+        "Vinaigrette"
+);
+//        available sides
+    private static final List<String> SIDES = Arrays.asList(
+        "Au Jus",
+        "Sauce"
+);
 
 
 }
