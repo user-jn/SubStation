@@ -67,6 +67,15 @@ public class SubStationTheme {
 //        reusing station heading method
         printHeading("Platform 01");
 
+        System.out.println();
+
+//        display available order options
+        System.out.println("1) Add Sandwich");
+        System.out.println("2) Add Drink");
+        System.out.println("3) Add Chips");
+        System.out.println("4) Checkout");
+        System.out.println("0) Cancel Order");
+
     }
 
  }
