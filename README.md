@@ -63,3 +63,14 @@ UML class diagram
 [View the full-size diagram](SubStation-UML-v6.png)
 Tools
 Java 17, Maven, IntelliJ IDEA, Git and GitHub.
+
+## Bonus Feature — Express Line
+
+SubStation includes two customizable signature sandwiches:
+
+- **BLT Express** — 8-inch white bread, bacon, cheddar, lettuce, tomato, ranch, and toasted.
+- **Philly Limited** — 8-inch white bread, steak, American cheese, peppers, mayo, and toasted.
+
+Both sandwiches start at $10.50. Customers can add or remove toppings, modify extra portions, and change their toasted preference. Prices are dynamically recalculated based on customization.
+
+The signature sandwiches demonstrate inheritance by extending the existing `Sandwich` class and reusing its pricing and customization logic.
