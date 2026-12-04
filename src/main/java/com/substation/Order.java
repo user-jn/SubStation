@@ -25,11 +25,10 @@ public class Order {
 //    calculate the total price
     public double getTotalPrice() {
 
-        double totalPrice = 0;
+        double totalPrice = products.stream()
+                .mapToDouble(PricedItem::getPrice)
+                .sum();
 
-        for (PricedItem product : products) {
-            totalPrice += product.getPrice();
-        }
         return totalPrice;
     }
 
