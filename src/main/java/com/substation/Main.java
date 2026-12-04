@@ -187,8 +187,31 @@ public class Main {
         if (size == null) {
             return;
         }
+    // create individual sandwich
+        Sandwich sandwich = new Sandwich(size, bread, false);
 
+        // customize each topping category
+        for (ToppingType type : ToppingType.values()) {
+            addToppings(sandwich, type);
+        }
 
+        // toasted preference
+        String toasted = chooseOption(
+                "Would you like your sandwich toasted?",
+                Arrays.asList("Yes", "No"),
+                value -> value,
+                "Cancel sandwich"
+        );
+
+        if (toasted == null) {
+            return;
+        }
+        sandwich.setToasted(toasted.equalsIgnoreCase("Yes"));
+
+        // add completed sandwich to order
+        order.addItem(sandwich);
+
+        System.out.println("Sandwich added to your order!");
     }
 
     // add chooseOption method
