@@ -1,6 +1,12 @@
 package com.substation;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
+import java.util.function.Function;
 
 
 public class Main {
@@ -16,7 +22,8 @@ public class Main {
         showHomeScreen();
 
     }
-//        home screen
+
+    //        home screen
     public static void showHomeScreen() {
 
         while (true) {
@@ -45,10 +52,14 @@ public class Main {
     }
 
 
-//            customer ordering screen
+    //            customer ordering screen
     public static void showOrderScreen() {
 
+        Order order = new Order();
+
         while (true) {
+
+            displayOrder(order);
 
             SubStationTheme.printOrderMenu();
 
@@ -61,11 +72,11 @@ public class Main {
                     break;
 
                 case "2":
-                    System.out.println("Add Drink");
+                    addDrink(order);
                     break;
 
                 case "3":
-                    System.out.println("Add Chips");
+                    addChips(order);
                     break;
 
                 case "4":
@@ -73,16 +84,61 @@ public class Main {
                     break;
 
                 case "0":
+                    System.out.println("Order canceled.");
                     return;
 
                 default:
                     SubStationTheme.printError("Invalid selection.");
+            }
+            }
+            }
+            // add displayOrder
+            public static void displayOrder (Order order){
+                SubStationTheme.printHeading("CURRENT ORDER");
 
+                if (order.isEmpty()) {
+                    System.out.println("Your order is currently empty.");
+                    return;
+                }
+                System.out.println(order.getOrderDetails());
+            }
+
+            // addDrink
+            public static void addDrink(Order order){
+
+                SubStationTheme.printHeading("DRINK STATION");
+                DrinkSize size = chooseOption(
+                        "Choose drink size",
+                        Arrays.asList(DrinkSize.values()),
+                        value -> String.format("%s - $%.2f",
+                                value, value.getPrice()),
+                        "Cancel"
+                );
+
+                if (size == null) {
+                    return;
+                }
+
+                String flavor = chooseOption(
+                        "Choose drink flavor",
+                        MenuCatalog.drinkFlavors(),
+                        value -> value,
+                        "Cancel"
+                );
+                if (flavor == null) {
+                    return;
+                }
+                Drink drink = new Drink(size, flavor);
+
+                order.addItem(drink);
+
+                System.out.println("Drink added to your order!");
+            }
+             //addChips
+            public static void addChips(Order order) {
 
             }
-        }
 
     }
-
 }
 
