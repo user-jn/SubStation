@@ -90,55 +90,114 @@ public class Main {
                 default:
                     SubStationTheme.printError("Invalid selection.");
             }
-            }
-            }
-            // add displayOrder
-            public static void displayOrder (Order order){
-                SubStationTheme.printHeading("CURRENT ORDER");
-
-                if (order.isEmpty()) {
-                    System.out.println("Your order is currently empty.");
-                    return;
-                }
-                System.out.println(order.getOrderDetails());
-            }
-
-            // addDrink
-            public static void addDrink(Order order){
-
-                SubStationTheme.printHeading("DRINK STATION");
-                DrinkSize size = chooseOption(
-                        "Choose drink size",
-                        Arrays.asList(DrinkSize.values()),
-                        value -> String.format("%s - $%.2f",
-                                value, value.getPrice()),
-                        "Cancel"
-                );
-
-                if (size == null) {
-                    return;
-                }
-
-                String flavor = chooseOption(
-                        "Choose drink flavor",
-                        MenuCatalog.drinkFlavors(),
-                        value -> value,
-                        "Cancel"
-                );
-                if (flavor == null) {
-                    return;
-                }
-                Drink drink = new Drink(size, flavor);
-
-                order.addItem(drink);
-
-                System.out.println("Drink added to your order!");
-            }
-             //addChips
-            public static void addChips(Order order) {
-
-            }
-
+        }
     }
-}
 
+    // add displayOrder
+    public static void displayOrder(Order order) {
+        SubStationTheme.printHeading("CURRENT ORDER");
+
+        if (order.isEmpty()) {
+            System.out.println("Your order is currently empty.");
+            return;
+        }
+        System.out.println(order.getOrderDetails());
+    }
+
+    // addDrink
+    public static void addDrink(Order order) {
+
+        SubStationTheme.printHeading("DRINK STATION");
+        DrinkSize size = chooseOption(
+                "Choose drink size",
+                Arrays.asList(DrinkSize.values()),
+                value -> String.format("%s - $%.2f",
+                        value, value.getPrice()),
+                "Cancel"
+        );
+
+        if (size == null) {
+            return;
+        }
+
+        String flavor = chooseOption(
+                "Choose drink flavor",
+                MenuCatalog.drinkFlavors(),
+                value -> value,
+                "Cancel"
+        );
+        if (flavor == null) {
+            return;
+        }
+        Drink drink = new Drink(size, flavor);
+
+        order.addItem(drink);
+
+        System.out.println("Drink added to your order!");
+    }
+
+    //addChips
+    public static void addChips(Order order) {
+
+        SubStationTheme.printHeading("CHIP STATION");
+
+        String type = chooseOption(
+                "Choose chip type",
+                MenuCatalog.chipTypes(),
+                value -> value + " - $1.50",
+                "Cancel"
+        );
+        if (type == null) {
+            return;
+        }
+
+        Chips chips = new Chips(type);
+
+        order.addItem(chips);
+
+        System.out.println("Chips added to your order!");
+    }
+
+    // add chooseOption method
+    public static <T> T chooseOption(
+            String prompt,
+            List<T> options,
+            Function<T, String> display,
+            String exitLabel) {
+
+        while (true) {
+
+            System.out.println("\n" + prompt);
+
+            for (int i = 0; i < options.size(); i++) {
+
+                System.out.println((i + 1) + ") "
+                        + display.apply(options.get(i)));
+            }
+            System.out.println("0) " + exitLabel);
+
+            SubStationTheme.printPrompt("Select an option");
+
+            try {
+
+                int choice = Integer.parseInt(
+                        scanner.nextLine().trim());
+
+                if (choice == 0) {
+                    return null;
+                }
+
+                if (choice >= 1 && choice <= options.size()) {
+                    return options.get(choice - 1);
+                }
+
+                SubStationTheme.printError("Invalid selection.");
+
+            } catch (NumberFormatException e) {
+
+                SubStationTheme.printError("Please enter a valid number.");
+            }
+        }
+    }
+
+}
