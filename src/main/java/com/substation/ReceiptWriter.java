@@ -39,13 +39,51 @@ public class ReceiptWriter {
 
             writer.write("Next Stop: Freshness");
             writer.newLine();
+            System.out.println();
 
 
             writer.write("Order Date: " + now);
             writer.newLine();
             writer.newLine();
 
-            writer.write(order.getOrderDetails());
+//            display receipt column headings
+            writer.write(String.format("%-28s%10s", "DESCRIPTION", "PRICE"));
+            writer.newLine();
+
+            writer.write("--------------------------------------");
+            writer.newLine();
+
+//                display each product and its price
+            for (PricedItem product : order.getProducts()) {
+
+                String[] details = product.getDescription().split("\\R");
+
+//                format the product price
+                String price = String.format("$%.2f", product.getPrice());
+
+//                align the product name and price
+                writer.write(String.format("%-28s%10s", details[0], price));
+                writer.newLine();
+
+//                display additional sandwich details
+                for (int i = 1; i < details.length; i++) {
+                    writer.write("  " + details[i]);
+                    writer.newLine();
+                }
+            }
+
+            writer.write("--------------------------------------");
+            writer.newLine();
+
+            writer.write("Items purchased: " + order.getProducts().size());
+            writer.newLine();
+
+//            display total price
+            writer.write(String.format(
+                    "%-28s%10s",
+                    "TOTAL",
+                    String.format("$%.2f", order.getTotalPrice())
+            ));
 
             writer.newLine();
             writer.write("Thank you for visiting SubStation!");
