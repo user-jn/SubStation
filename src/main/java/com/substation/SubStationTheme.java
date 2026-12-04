@@ -12,12 +12,12 @@ public class SubStationTheme {
     public static final String RESET = "\u001B[0m";
 
 
-        //    reusable station divider
-        public static void printDivider() {
-            System.out.println(YELLOW
-                    + "================================================"
-                    + RESET);
-        }
+    //    reusable station divider
+    public static void printDivider() {
+        System.out.println(YELLOW
+                + "================================================"
+                + RESET);
+    }
 
     //          Sub express train artwork
     public static void printTrain() {
@@ -30,23 +30,10 @@ public class SubStationTheme {
                 |___________________________________|
                     O   O                   O   O
                 =====================================
-                |=|=|=|=|=|=|=|=|=|=|=|=|=|=|=|=|=
                 """ + RESET);
     }
 
-        // Substation route map
-    public static void printStationMap() {
-        System.out.println(GREEN
-                + "  O==============O==============O"
-                + RESET);
-
-        System.out.println(
-                "Central       Platform 01     Ticket Gate");
-
-        System.out.println();
-    }
-
-            // reusable welcomeBanner method
+    // reusable welcomeBanner method
     public static void printWelcomeBanner() {
 
         System.out.println();
@@ -61,113 +48,100 @@ public class SubStationTheme {
 
         printTrain();
 
-        System.out.println(GREEN
-                + "[ SERVICE ACTIVE ]" + RESET);
-
         System.out.println();
-        printStationMap();
-    }
-        // Station Heading
-        public static void printHeading(String heading) {
-
-            System.out.println();
-
-            printDivider();
-
-            System.out.println(BOLD + YELLOW
-                    + "  " + heading.toUpperCase()
-                    + RESET);
-
-            printDivider();
-
-            System.out.println();
-
-        }
-
-        // Reusable Menu Option Formating
-        public static void printMenuOption(int number, String label) {
-
-            String color = number == 0 ? YELLOW : GREEN;
-
-            System.out.println("  " + color
-                    + "[" + number + "]"
-                    + RESET + " " + label);
-        }
-
-
-
-
-//        display company name
-        System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET);
-
-//       display company slogan
-        System.out.println(SubStationTheme.YELLOW + "Next Stop: " + SubStationTheme.GREEN + "Freshness" + SubStationTheme.RESET);
-
-//        design change spacing
-        System.out.println();
-
-//        call the existing train artwork method in/ so we use it for the welcome banner and made a reusable method to call
-        printTrain();
     }
 
-//        new reusable method for consistent styling across screens
+    // Station Heading
     public static void printHeading(String heading) {
-        System.out.println(YELLOW + "========== " + heading + " ==========" + RESET);
+
+        System.out.println();
+
+        printDivider();
+
+        System.out.println(BOLD + YELLOW
+                + "  " + heading.toUpperCase()
+                + RESET);
+
+        printDivider();
+
+        System.out.println();
 
     }
 
-//    building home menu - method can be called
+    // Reusable Menu Option Formating
+    public static void printMenuOption(int number, String label) {
+
+        String color = number == 0 ? YELLOW : GREEN;
+
+        System.out.println("  " + color
+                + "[" + number + "]"
+                + RESET + " " + label);
+    }
+
+    // Home Screen
     public static void printHomeMenu() {
+        printHeading("Central Station | Main Terminal");
 
-//        can reuse existing heading method
-        printHeading("CENTRAL STATION");
+        printMenuOption(1, "New Order - Board the Sub Express");
+        printMenuOption(0, "Exit Station");
 
-//         display menu options
-        System.out.println("1) New Order");
-        System.out.println("0) Exit");
-
-//        prompt the user for selection
-        System.out.println();
-        System.out.print("Select an option: ");
-
+        printPrompt("Select an option");
     }
-//         now creating printOrderMenu method for platform 1
+
+    // Order Screen
     public static void printOrderMenu() {
-//        reusing station heading method
-        printHeading("Platform 01");
+        printHeading("Platform 01 | Departures");
 
-        System.out.println();
+        printMenuOption(1, "Add Sandwich - Sandwich Workshop");
+        printMenuOption(2, "Add Drink - Refreshment Car");
+        printMenuOption(3, "Add Chips - Snack Car");
+        printMenuOption(4, "Checkout - Ticket Gate");
+        printMenuOption(0, "Cancel Order - Return to Central");
 
-//        display available order options
-        System.out.println("1) Add Sandwich");
-        System.out.println("2) Add Drink");
-        System.out.println("3) Add Chips");
-        System.out.println("4) Checkout");
-        System.out.println("0) Cancel Order");
-
-//        prompt user selection
-        System.out.println();
-        System.out.println("Select an option: ");
+        printPrompt("Select an option");
     }
-//        goodbye method
+
+    // customer input prompt
+    public static void printPrompt(String message) {
+        System.out.println();
+
+        System.out.print(YELLOW
+                + "SubStation > "
+                + RESET + message + ": ");
+    }
+
+    // successful operation
+    public static void printSuccess(String message) {
+        System.out.println(GREEN
+                + "[ GREEN SIGNAL ] "
+                + message + RESET);
+    }
+
+    // Station Announcement
+    public static void printNotice(String message) {
+        System.out.println(YELLOW
+                + "[ STATION NOTICE ] "
+                + message + RESET);
+    }
+
+    // error message
+    public static void printError(String message) {
+        System.out.println(RED
+                + "[ RED SIGNAL ] ERROR: "
+                + message + RESET);
+    }
+
+    // exit screen
     public static void printGoodbye() {
 
-//        resuing station heading method
-        printHeading("END OF THE LINE");
+        printHeading("End of the Line");
 
-        System.out.println("Thank you for riding the sub Express!");
-        System.out.println("See you at the next Stop!");
-    }
+        System.out.println("Thank you for riding the Sub Express!");
 
-//        creating reusable ask user prompt method
-    public static void printPrompt(String message) {
+        System.out.println(GREEN
+                + "See you at the next stop."
+                + RESET);
 
-        System.out.println();
-        System.out.println(message + ": ");
-    }
-
-    // Reusable method for displaying error messages
-    public static void printError(String message) {
-        System.out.println(RED + "ERROR: " + message + RESET);
+        printDivider();
     }
 }
