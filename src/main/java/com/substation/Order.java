@@ -22,14 +22,20 @@ public class Order {
         return products.isEmpty();
     }
 
-//    calculate the total price using streams
+/* calculate the total price using streams
+
+I like this code because oh how we calculate the order total using streams.
+instead of writing a traditional loop, I can calculate the total in a single statement.
+
+ */
+
     public double getTotalPrice() {
 
-        double totalPrice = products.stream()
+        return  products.stream()
                 .mapToDouble(PricedItem::getPrice)
                 .sum();
 
-        return totalPrice;
+
     }
 
 //    generate complete order details
