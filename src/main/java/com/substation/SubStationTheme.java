@@ -8,15 +8,21 @@ public class SubStationTheme {
     public static final String GREEN = "\u001B[32m";
     public static final String YELLOW = "\u001B[33m";
     public static final String RED = "\u001B[31m";
-
-
-    // restore the console's default color
+    public static final String BOLD = "\u001B[1m";
     public static final String RESET = "\u001B[0m";
 
-    // Enter train artwork - with printTrain() method
+
+        //    reusable station divider
+        public static void printDivider() {
+            System.out.println(YELLOW
+                    + "================================================"
+                    + RESET);
+        }
+
+    //          Sub express train artwork
     public static void printTrain() {
 
-        System.out.println("""
+        System.out.println(GREEN + """
                   ___________________________________
                  /  _______________________________  \\
                 |  |____|____|____|____|____|____|  |
@@ -24,11 +30,72 @@ public class SubStationTheme {
                 |___________________________________|
                     O   O                   O   O
                 =====================================
-                """);
+                |=|=|=|=|=|=|=|=|=|=|=|=|=|=|=|=|=
+                """ + RESET);
     }
 
-//    making reusable welcome banner method
+        // Substation route map
+    public static void printStationMap() {
+        System.out.println(GREEN
+                + "  O==============O==============O"
+                + RESET);
+
+        System.out.println(
+                "Central       Platform 01     Ticket Gate");
+
+        System.out.println();
+    }
+
+            // reusable welcomeBanner method
     public static void printWelcomeBanner() {
+
+        System.out.println();
+
+        System.out.println(BOLD + YELLOW + "SUB"
+                + GREEN + "STATION" + RESET);
+
+        System.out.println(YELLOW + "Next Stop: "
+                + GREEN + "Freshness" + RESET);
+
+        System.out.println();
+
+        printTrain();
+
+        System.out.println(GREEN
+                + "[ SERVICE ACTIVE ]" + RESET);
+
+        System.out.println();
+        printStationMap();
+    }
+        // Station Heading
+        public static void printHeading(String heading) {
+
+            System.out.println();
+
+            printDivider();
+
+            System.out.println(BOLD + YELLOW
+                    + "  " + heading.toUpperCase()
+                    + RESET);
+
+            printDivider();
+
+            System.out.println();
+
+        }
+
+        // Reusable Menu Option Formating
+        public static void printMenuOption(int number, String label) {
+
+            String color = number == 0 ? YELLOW : GREEN;
+
+            System.out.println("  " + color
+                    + "[" + number + "]"
+                    + RESET + " " + label);
+        }
+
+
+
 
 //        display company name
         System.out.println(SubStationTheme.YELLOW + "SUB" + SubStationTheme.GREEN + "STATION" + SubStationTheme.RESET);
