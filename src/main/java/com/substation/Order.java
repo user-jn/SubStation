@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Order {
 
-    private final List<PricedItem> products = new ArrayList();
+    private final List<PricedItem> products = new ArrayList<>();
 
 //    add a product to the order
     public void addItem(PricedItem product) {
