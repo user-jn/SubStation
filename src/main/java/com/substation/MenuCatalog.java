@@ -5,61 +5,76 @@ import java.util.List;
 
 public class MenuCatalog {
 
-//    available premium meat toppings
-    private static final List<String> MEATS = Arrays.asList(
-        "Steak",
-        "Ham",
-        "Salami",
-        "Roast Beef",
-        "Chicken",
-        "Bacon"
-);
+    public static List<String> getToppingsByType(ToppingType type) {
 
-//    available premium cheese toppings
-    private static final List<String> CHEESES = Arrays.asList(
-        "American",
-        "Provolone",
-        "Cheddar",
-        "Swiss"
-);
-//    available regular toppings
-    private static final List<String> REGULAR_TOPPINGS = Arrays.asList(
-        "Lettuce",
-        "Peppers",
-        "Onions",
-        "Tomatoes",
-        "Jalapenos",
-        "Cucumbers",
-        "Pickles",
-        "Guacamole",
-        "Mushrooms"
-);
-//        available sauces
-    private static final List<String> SAUCES = Arrays.asList(
-        "Mayo",
-        "Mustard",
-        "Ketchup",
-        "Italian",
-        "Thousand Island",
-        "Vinaigrette"
-);
-//        available sides
-    private static final List<String> SIDES = Arrays.asList(
-        "Au Jus",
-        "Sauce"
-);
+        return switch (type) {
 
-//     This method accepts a ToppingType and returns the corresponding collection. List.copyOf() prevents other classes from modifying our catalog through the returned list.
-    public static List<String> getToppings(ToppingType type) {
+            case MEAT -> Arrays.asList(
+                    "Steak",
+                    "Ham",
+                    "Salami",
+                    "Roast Beef",
+                    "Chicken",
+                    "Bacon"
+            );
 
-        return List.copyOf(switch (type) {
-            case MEAT -> MEATS;
-            case CHEESE -> CHEESES;
-            case REGULAR -> REGULAR_TOPPINGS;
-            case SAUCE -> SAUCES;
-            case SIDE -> SIDES;
+            case CHEESE -> Arrays.asList(
+                    "American",
+                    "Provolone",
+                    "Cheddar",
+                    "Swiss"
+            );
 
-        });
+            case REGULAR -> Arrays.asList(
+                    "Lettuce",
+                    "Peppers",
+                    "Onions",
+                    "Tomatoes",
+                    "Jalapenos",
+                    "Cucumbers",
+                    "Pickles",
+                    "Guacamole",
+                    "Mushrooms"
+            );
+
+            case SAUCE -> Arrays.asList(
+                    "Mayo",
+                    "Mustard",
+                    "Ketchup",
+                    "Italian",
+                    "Thousand Island",
+                    "Vinaigrette"
+            );
+
+            case SIDE -> Arrays.asList(
+                    "Au Jus",
+                    "Sauce"
+            );
+        };
+    }
+
+    public static List<String> drinkFlavors() {
+
+        return Arrays.asList(
+                "Water",
+                "Dr Pepper",
+                "Apple Juice",
+                "Peach Bellini",
+                "7-up",
+                "Iced Tea"
+        );
+    }
+    public static List<String> chipTypes() {
+
+        return Arrays.asList(
+                "Takis",
+                "Funyuns",
+                "Salt & Vinegar",
+                "Jalapeño",
+                "Barbecue",
+                "Cheetos"
+        );
+
     }
 
 }
