@@ -157,7 +157,8 @@ public class Main {
 
         System.out.println("Chips added to your order!");
     }
-//          addSandwich method
+
+    //          addSandwich method
     public static void addSandwich(Order order) {
 
         SubStationTheme.printHeading("SANDWICH STATION");
@@ -187,7 +188,7 @@ public class Main {
         if (size == null) {
             return;
         }
-    // create individual sandwich
+        // create individual sandwich
         Sandwich sandwich = new Sandwich(size, bread, false);
 
         // customize each topping category
@@ -252,6 +253,73 @@ public class Main {
             } catch (NumberFormatException e) {
 
                 SubStationTheme.printError("Please enter a valid number.");
+            }
+        }
+    }
+
+    // Add toppings to the sandwich
+    public static void addToppings(
+            Sandwich sandwich, ToppingType type) {
+
+        List<String> available = new ArrayList<>(
+                MenuCatalog.getToppingsByType(type));
+
+        while (!available.isEmpty()) {
+
+            SubStationTheme.printHeading(type.toString());
+
+            String name = chooseOption(
+                    "Select topping",
+                    available,
+                    value -> value,
+                    "Finish category"
+            );
+
+            if (name == null) {
+                return;
+            }
+
+            int extraQuantity = chooseExtraQuantity();
+
+            Topping topping = new Topping(
+                    name, type, extraQuantity);
+
+            sandwich.addTopping(topping);
+            available.remove(name);
+
+            System.out.println(
+                    topping.getDescription() + " added!");
+
+            System.out.printf("Topping price: $%.2f%n",
+                    topping.getPrice(sandwich.getSize()));
+
+        }
+    }
+
+    // Ask customer for extra topping portions
+    public static int chooseExtraQuantity() {
+
+        while (true) {
+
+            SubStationTheme.printPrompt(
+                    "Enter extra portions (0 for none)");
+
+            try {
+
+                int quantity = Integer.parseInt(
+                        scanner.nextLine().trim());
+
+                if (quantity >= 0) {
+                    return quantity;
+                }
+
+                SubStationTheme.printError(
+                        "Quantity cannot be negative.");
+
+            } catch (NumberFormatException e) {
+
+                SubStationTheme.printError(
+                        "Please enter a valid number.");
             }
         }
     }
