@@ -54,6 +54,11 @@ public class Sandwich extends Product {
         toppings.add(topping);
     }
 
+    // remove toppings
+    public void removeTopping(Topping topping) {
+        toppings.remove(topping);
+    }
+
     //        filter topping by category
     public List<Topping> getToppingsByType(ToppingType type) {
         return toppings.stream()
