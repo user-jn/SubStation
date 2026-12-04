@@ -80,7 +80,10 @@ public class Main {
                     break;
 
                 case "4":
-                    System.out.println("Checkout");
+                    if (checkout(order)) {
+                        return;
+                    }
+
                     break;
 
                 case "0":
@@ -324,4 +327,61 @@ public class Main {
         }
     }
 
+    //    add checkout() method
+    public static boolean checkout(Order order) {
+            // sandwich is optional, but an order needs a product
+        if (order.isEmpty()) {
+
+            SubStationTheme.printError(
+                    "Please add a sandwich, drink or chips.");
+
+            return false;
+        }
+
+        SubStationTheme.printHeading("CHECKOUT");
+
+        System.out.println(order.getOrderDetails());
+        while (true) {
+
+            System.out.println("1) Confirm Order");
+            System.out.println("0) Cancel Order");
+
+            SubStationTheme.printPrompt("Select an option");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+
+                case "1":
+
+                    try {
+
+                        Path receipt = ReceiptWriter.saveReceipt(order);
+
+                        System.out.println("Order confirmed!");
+
+                        System.out.println("Receipt saved: " + receipt);
+
+                        return true;
+
+                    } catch (IOException e) {
+
+                        SubStationTheme.printError(
+                                "Error saving receipt: " + e.getMessage());
+
+                        return false;
+                    }
+
+                case "0":
+
+                    System.out.println("Order canceled.");
+
+                    return true;
+
+                default:
+
+                    SubStationTheme.printError("Invalid selection.");
+            }
+        }
+    }
 }
