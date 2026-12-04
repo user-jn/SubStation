@@ -68,7 +68,7 @@ public class Main {
             switch (choice) {
 
                 case "1":
-                    System.out.println("Add Sandwich");
+                    addSandwich(order);
                     break;
 
                 case "2":
@@ -156,6 +156,39 @@ public class Main {
         order.addItem(chips);
 
         System.out.println("Chips added to your order!");
+    }
+//          addSandwich method
+    public static void addSandwich(Order order) {
+
+        SubStationTheme.printHeading("SANDWICH STATION");
+
+//        bread selection
+
+        Bread bread = chooseOption(
+                "Choose bread",
+                Arrays.asList(Bread.values()),
+                value -> value.toString(),
+                "Cancel"
+        );
+        if (bread == null) {
+            return;
+        }
+
+        // select sandwich size
+        SandwichSize size = chooseOption(
+                "Choose sandwich size",
+                Arrays.asList(SandwichSize.values()),
+                value -> String.format("%d-inch - $%.2f",
+                        value.getInches(),
+                        value.getBasePrice()),
+                "Cancel"
+        );
+
+        if (size == null) {
+            return;
+        }
+
+
     }
 
     // add chooseOption method
