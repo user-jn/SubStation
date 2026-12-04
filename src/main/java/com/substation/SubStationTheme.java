@@ -78,7 +78,7 @@ public class SubStationTheme {
                 + RESET + " " + label);
     }
 
-    // Home Screen
+    // home screen
     public static void printHomeMenu() {
         printHeading("Central Station | Main Terminal");
 
@@ -88,7 +88,7 @@ public class SubStationTheme {
         printPrompt("Select an option");
     }
 
-    // Order Screen
+    // order screen
     public static void printOrderMenu() {
         printHeading("Platform 01 | Departures");
 
@@ -117,7 +117,7 @@ public class SubStationTheme {
                 + message + RESET);
     }
 
-    // Station Announcement
+    // station announcement
     public static void printNotice(String message) {
         System.out.println(YELLOW
                 + "[ STATION NOTICE ] "
