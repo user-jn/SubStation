@@ -12,7 +12,7 @@ public class Sandwich extends Product {
     private final List<Topping> toppings = new ArrayList<>();
 
     //    sandwich constructor
-    public Sandwich(SandwichSize Size, Bread bread, boolean toasted) {
+    public Sandwich(SandwichSize size, Bread bread, boolean toasted) {
         super("Sandwich");
         this.size = size;
         this.bread = bread;
@@ -60,10 +60,52 @@ public class Sandwich extends Product {
                 .filter(topping -> topping.getType() == type)
                 .toList();
     }
+
+
+    //        calculate the total sandwich price
+    @Override
+    public double getPrice() {
+
+        double toppingsPrice = toppings.stream()
+                .mapToDouble(topping -> topping.getPrice(size))
+                .sum();
+
+        return size.getBasePrice() + toppingsPrice;
+    }
+
+    //    display complete sandwich details
+    @Override
+    public String getDescription() {
+
+        StringBuilder description = new StringBuilder();
+
+        description.append(size.getInches())
+                .append("-inch ")
+                .append(bread)
+                .append(" ")
+                .append(getName());
+
+//    display ingredients by category
+        for (ToppingType type : ToppingType.values()) {
+
+            List<String> names = getToppingsByType(type)
+                    .stream()
+                    .map(Topping::getDescription)
+                    .toList();
+
+            if (!names.isEmpty()) {
+                description.append("\n")
+                        .append(type)
+                        .append(": ")
+                        .append(String.join(", ", names));
+
+            }
+        }
+
+        description.append("\nToasted: ")
+                .append(toasted ? "Yes" : "No");
+
+        return description.toString();
+    }
 }
-
-        calculate the total sandwich price
-
-}
-
 
