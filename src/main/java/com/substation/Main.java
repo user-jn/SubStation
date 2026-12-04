@@ -68,7 +68,7 @@ public class Main {
             switch (choice) {
 
                 case "1":
-                    addSandwich(order);
+                    showSandwichMenu(order);
                     break;
 
                 case "2":
@@ -163,7 +163,123 @@ public class Main {
 
     }
 
-    //          addSandwich method
+    // Select a custom or signature sandwich
+    public static void showSandwichMenu(Order order) {
+        while (true) {
+            SubStationTheme.printHeading("SANDWICH WORKSHOP");
+            SubStationTheme.printMenuOption(1, "Build Your Own Sandwich");
+            SubStationTheme.printMenuOption(2, "BLT Express - $10.50");
+            SubStationTheme.printMenuOption(3, "Philly Limited - $10.50");
+            SubStationTheme.printMenuOption(0, "Return to Order");
+            SubStationTheme.printPrompt("Select your sandwich");
+
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1":
+                    addSandwich(order);
+                    return;
+                case "2":
+                    customizeSignatureSandwich(order, new BLT());
+                    return;
+                case "3":
+                    customizeSignatureSandwich(order, new PhillyCheeseSteak());
+                    return;
+                case "0":
+                    return;
+                default:
+                    SubStationTheme.printError("Invalid selection.");
+            }
+        }
+    }
+
+    // Customize a fresh signature sandwich before adding it to the order
+    public static void customizeSignatureSandwich(Order order, Sandwich sandwich) {
+        while (true) {
+            SubStationTheme.printHeading("EXPRESS LINE");
+            System.out.println(sandwich.getDescription());
+            System.out.printf("%nCurrent price: $%.2f%n%n", sandwich.getPrice());
+
+            SubStationTheme.printMenuOption(1, "Add Toppings");
+            SubStationTheme.printMenuOption(2, "Remove Toppings");
+            SubStationTheme.printMenuOption(3, "Change Toasted Preference");
+            SubStationTheme.printMenuOption(4, "Add Sandwich to Order");
+            SubStationTheme.printMenuOption(5, "Change Extra Portions");
+            SubStationTheme.printMenuOption(0, "Cancel Sandwich");
+            SubStationTheme.printPrompt("Select an option");
+
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1":
+                    ToppingType type = chooseOption(
+                            "Choose topping category",
+                            Arrays.asList(ToppingType.values()),
+                            value -> value.toString(),
+                            "Cancel");
+                    if (type != null) {
+                        addToppings(sandwich, type);
+                    }
+                    break;
+                case "2":
+                    removeSignatureTopping(sandwich);
+                    break;
+                case "3":
+                    sandwich.setToasted(!sandwich.isToasted());
+                    SubStationTheme.printSuccess("Toasted preference updated!");
+                    break;
+                case "4":
+                    order.addItem(sandwich);
+                    SubStationTheme.printSuccess("Sandwich on board!");
+                    return;
+                case "5":
+                    changeExtraPortions(sandwich);
+                    break;
+                case "0":
+                    return;
+                default:
+                    SubStationTheme.printError("Invalid selection.");
+            }
+        }
+    }
+
+    // Remove an existing topping from the current sandwich
+    public static void removeSignatureTopping(Sandwich sandwich) {
+        if (sandwich.getToppings().isEmpty()) {
+            SubStationTheme.printError("No toppings to remove.");
+            return;
+        }
+        Topping topping = chooseOption(
+                "Choose topping to remove",
+                sandwich.getToppings(),
+                Topping::getDescription,
+                "Cancel");
+        if (topping != null) {
+            sandwich.removeTopping(topping);
+            SubStationTheme.printSuccess(topping.getDescription() + " removed!");
+        }
+    }
+
+    // Replace an existing topping with the customer's new extra quantity
+    public static void changeExtraPortions(Sandwich sandwich) {
+        if (sandwich.getToppings().isEmpty()) {
+            SubStationTheme.printError("No toppings to customize.");
+            return;
+        }
+        Topping topping = chooseOption(
+                "Choose topping to customize",
+                sandwich.getToppings(),
+                Topping::getDescription,
+                "Cancel");
+        if (topping == null) {
+            return;
+        }
+        int extraQuantity = chooseExtraQuantity();
+        Topping updated = new Topping(topping.getName(), topping.getType(), extraQuantity);
+        sandwich.removeTopping(topping);
+        sandwich.addTopping(updated);
+        SubStationTheme.printSuccess("Extra portions updated!");
+    }
+
+    // Build a custom sandwich
     public static void addSandwich(Order order) {
 
         SubStationTheme.printHeading("SANDWICH WORKSHOP");
@@ -269,6 +385,16 @@ public class Main {
 
         List<String> available = new ArrayList<>(
                 MenuCatalog.getToppingsByType(type));
+
+        // Exclude ingredients already on the sandwich, including presets
+        for (Topping topping : sandwich.getToppingsByType(type)) {
+            available.removeIf(name -> name.equalsIgnoreCase(topping.getName()));
+        }
+
+        if (available.isEmpty()) {
+            SubStationTheme.printNotice("No more toppings available in this category.");
+            return;
+        }
 
         while (!available.isEmpty()) {
 
