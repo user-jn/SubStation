@@ -64,7 +64,6 @@ public class Topping {
             return name + " (Extra: " + extraQuantity + ")";
         }
         return name;
-
     }
 }
 
