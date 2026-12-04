@@ -20,3 +20,8 @@ public class PhillyCheeseSteak extends Sandwich {
 
 
     }
+    @Override
+    public String getDescription() {
+        return "Philly Limited\n" + super.getDescription();
+    }
+}

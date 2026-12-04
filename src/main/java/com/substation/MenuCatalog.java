@@ -43,7 +43,8 @@ public class MenuCatalog {
                     "Ketchup",
                     "Italian",
                     "Thousand Island",
-                    "Vinaigrette"
+                    "Vinaigrette",
+                    "Ranch"
             );
 
             case SIDE -> Arrays.asList(
