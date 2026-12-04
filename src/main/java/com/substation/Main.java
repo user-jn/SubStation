@@ -87,7 +87,8 @@ public class Main {
                     break;
 
                 case "0":
-                    System.out.println("Order canceled.");
+                    SubStationTheme.printNotice(
+                            "Order canceled. Returning to Central Station.");
                     return;
 
                 default:
@@ -98,7 +99,7 @@ public class Main {
 
     // add displayOrder
     public static void displayOrder(Order order) {
-        SubStationTheme.printHeading("CURRENT ORDER");
+        SubStationTheme.printHeading("PASSENGER MANIFEST - CURRENT ORDER");
 
         if (order.isEmpty()) {
             System.out.println("Your order is currently empty.");
@@ -110,7 +111,7 @@ public class Main {
     // addDrink
     public static void addDrink(Order order) {
 
-        SubStationTheme.printHeading("DRINK STATION");
+        SubStationTheme.printHeading("REFRESHMENT CAR - DRINKS");
         DrinkSize size = chooseOption(
                 "Choose drink size",
                 Arrays.asList(DrinkSize.values()),
@@ -136,13 +137,13 @@ public class Main {
 
         order.addItem(drink);
 
-        System.out.println("Drink added to your order!");
+        SubStationTheme.printSuccess("Drink on board!");
     }
 
     //addChips
     public static void addChips(Order order) {
 
-        SubStationTheme.printHeading("CHIP STATION");
+        SubStationTheme.printHeading("SNACK CAR - CHIPS");
 
         String type = chooseOption(
                 "Choose chip type",
@@ -158,13 +159,14 @@ public class Main {
 
         order.addItem(chips);
 
-        System.out.println("Chips added to your order!");
+        SubStationTheme.printSuccess("Chips on board!");
+
     }
 
     //          addSandwich method
     public static void addSandwich(Order order) {
 
-        SubStationTheme.printHeading("SANDWICH STATION");
+        SubStationTheme.printHeading("SANDWICH WORKSHOP");
 
 //        bread selection
 
@@ -215,7 +217,8 @@ public class Main {
         // add completed sandwich to order
         order.addItem(sandwich);
 
-        System.out.println("Sandwich added to your order!");
+        SubStationTheme.printSuccess("Sandwich on board!");
+
     }
 
     // add chooseOption method
@@ -290,7 +293,7 @@ public class Main {
             sandwich.addTopping(topping);
             available.remove(name);
 
-            System.out.println(
+            SubStationTheme.printSuccess(
                     topping.getDescription() + " added!");
 
             System.out.printf("Topping price: $%.2f%n",
@@ -338,9 +341,10 @@ public class Main {
             return false;
         }
 
-        SubStationTheme.printHeading("CHECKOUT");
+        SubStationTheme.printHeading("TICKET GATE - CHECKOUT");
 
         System.out.println(order.getOrderDetails());
+
         while (true) {
 
             System.out.println("1) Confirm Order");
@@ -358,9 +362,9 @@ public class Main {
 
                         Path receipt = ReceiptWriter.saveReceipt(order);
 
-                        System.out.println("Order confirmed!");
+                        SubStationTheme.printSuccess("Order confirmed. Ticket issued!");
 
-                        System.out.println("Receipt saved: " + receipt);
+                        SubStationTheme.printNotice("Receipt saved: " + receipt);
 
                         return true;
 
@@ -374,7 +378,8 @@ public class Main {
 
                 case "0":
 
-                    System.out.println("Order canceled.");
+                    SubStationTheme.printNotice(
+                            "Order canceled. Returning to Central Station.");
 
                     return true;
 
