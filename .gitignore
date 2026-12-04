@@ -49,3 +49,9 @@ receipts/*.txt
 
 ### Windows ###
 Thumbs.db
+
+# Generated customer receipts
+receipts/
+
+# Maven build output
+target/
