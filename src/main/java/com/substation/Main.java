@@ -234,10 +234,10 @@ public class Main {
 
             for (int i = 0; i < options.size(); i++) {
 
-                System.out.println((i + 1) + ") "
-                        + display.apply(options.get(i)));
+                SubStationTheme.printMenuOption(
+                        i + 1, display.apply(options.get(i)));
             }
-            System.out.println("0) " + exitLabel);
+            SubStationTheme.printMenuOption(0, exitLabel);
 
             SubStationTheme.printPrompt("Select an option");
 
@@ -332,7 +332,7 @@ public class Main {
 
     //    add checkout() method
     public static boolean checkout(Order order) {
-            // sandwich is optional, but an order needs a product
+
         if (order.isEmpty()) {
 
             SubStationTheme.printError(
@@ -347,8 +347,8 @@ public class Main {
 
         while (true) {
 
-            System.out.println("1) Confirm Order");
-            System.out.println("0) Cancel Order");
+            SubStationTheme.printMenuOption(1, "Confirm Order");
+            SubStationTheme.printMenuOption(0, "Cancel Order");
 
             SubStationTheme.printPrompt("Select an option");
 
