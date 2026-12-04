@@ -22,7 +22,7 @@ public class Order {
         return products.isEmpty();
     }
 
-//    calculate the total price
+//    calculate the total price using streams
     public double getTotalPrice() {
 
         double totalPrice = products.stream()
@@ -32,4 +32,23 @@ public class Order {
         return totalPrice;
     }
 
+//    generate complete order details
+    public String getOrderDetails() {
+
+        StringBuilder details = new StringBuilder();
+
+        for (PricedItem product : products) {
+
+            details.append(product.getDescription())
+                    .append("\n");
+
+            details.append(String.format(
+                    "Price: $%.2f%n%n", product.getPrice()));
+        }
+        details.append(String.format(
+                "Total: $%.2f%n", getTotalPrice()));
+
+        return details.toString();
+
+        }
 }
